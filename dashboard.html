@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fraud Shield - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css">
+</head>
+<body>
+
+  <!--  <div class="navbar">
+Fraud Shield Portal |
+<a href="dashboard.html">Dashboard</a> |
+<a href="transaction.html">Transaction</a> |
+<a href="admin.html">Admin</a> |
+<a href="login.html">Logout</a>
+</div>-->
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>🛡 Fraud Shield</h2>
+        <ul>
+            <li class="active">
+                <i class="uil uil-estate"></i> Dashboard
+            </li>
+
+            <li onclick="window.location.href='transaction.html'">
+                <i class="uil uil-exchange"></i> Transactions
+            </li>
+
+           
+
+            <li onclick="logout()">
+                <i class="uil uil-signout"></i> Logout
+            </li>
+
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+
+        <div class="top-bar">
+            <h1>Welcome, Admin 👋</h1>
+        </div>
+
+        <div class="stats-grid">
+
+            <div class="stat-card blue">
+                <i class="uil uil-transaction"></i>
+                <h3 id="totalTx">0</h3>
+                <p>Total Transactions</p>
+            </div>
+
+            <div class="stat-card orange">
+                <i class="uil uil-clock"></i>
+                <h3 id="pendingTx">0</h3>
+                <p>Pending</p>
+            </div>
+
+            <div class="stat-card green">
+                <i class="uil uil-check-circle"></i>
+                <h3 id="approvedTx">0</h3>
+                <p>Approved</p>
+            </div>
+
+            <div class="stat-card red">
+                <i class="uil uil-exclamation-triangle"></i>
+                <h3 id="highRiskTx">0</h3>
+                <p>High Risk</p>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+<script>
+function loadDashboard() {
+
+    let stored = JSON.parse(localStorage.getItem("transactions")) || [];
+
+    document.getElementById("totalTx").innerText = stored.length;
+    document.getElementById("pendingTx").innerText =
+        stored.filter(tx => tx.status === "Pending").length;
+
+    document.getElementById("approvedTx").innerText =
+        stored.filter(tx => tx.status === "Approved").length;
+
+    document.getElementById("highRiskTx").innerText =
+        stored.filter(tx => tx.risk === "High").length;
+}
+
+function logout() {
+    window.location.href = "login.html";
+}
+
+loadDashboard();
+</script>
+
+<body class="dashboard-page"></body>
+
+</body>
+</html>

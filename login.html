@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fraud Shield - Secure Banking</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css">
+</head>
+<body>
+
+<div class="bg-gradient"></div>
+
+<div class="auth-wrapper">
+    <div class="auth-card glass">
+
+        <div class="auth-left">
+            <img src="https://img.freepik.com/free-vector/secure-payment-concept-illustration_114360-5847.jpg"
+                 class="hero-img">
+        </div>
+
+        <div class="auth-right">
+
+            <!-- Role Switch -->
+            <div class="role-switch">
+                <button id="userBtn" class="active" onclick="switchRole('user')">User Login</button>
+                <button id="adminBtn" onclick="switchRole('admin')">Admin Login</button>
+            </div>
+
+            <div class="brand">
+                <div class="brand-logo">
+                    <i class="uil uil-shield-check"></i>
+                </div>
+                <div>
+                    <h1>Fraud <span>Shield</span></h1>
+                    <p id="roleText">User Access Portal</p>
+                </div>
+            </div>
+
+            <h2 class="auth-title">Secure Login</h2>
+
+            <!-- Username -->
+            <div class="input-group">
+                <label>Username</label>
+                <div class="input-icon">
+                    <i class="uil uil-user"></i>
+                    <input id="user" type="text" placeholder="Enter username">
+                </div>
+            </div>
+
+            <!-- Password -->
+            <div class="input-group">
+                <label>Password</label>
+                <div class="input-icon">
+                    <i class="uil uil-lock-alt"></i>
+                    <input id="pass" type="password" placeholder="Enter password">
+                </div>
+            </div>
+
+            <!-- Step 1 Button -->
+            <button class="btn-primary" onclick="checkCredentials()">
+                Login
+            </button>
+
+            <!-- OTP Section -->
+            <div id="otpSection" style="display:none; margin-top:20px;">
+                <div class="input-group">
+                    <label>Enter OTP</label>
+                    <div class="input-icon">
+                        <input id="otp" type="text" placeholder="Enter 6-digit OTP">
+                    </div>
+                </div>
+
+                <button class="btn-primary" onclick="verifyOTP()">
+                    Verify & Login
+                </button>
+            </div>
+
+            <p class="login-hint" id="loginMessage"></p>
+
+            <p class="auth-subtitle">
+                Demo:<br>
+                User → user / 1234 <br>
+                Admin → admin / 1234
+            </p>
+
+        </div>
+    </div>
+</div>
+
+<script>
+let currentRole = "user";
+let generatedOTP = "";
+
+/* Switch Role */
+function switchRole(role) {
+    currentRole = role;
+
+    document.getElementById("userBtn").classList.remove("active");
+    document.getElementById("adminBtn").classList.remove("active");
+
+    if (role === "user") {
+        document.getElementById("userBtn").classList.add("active");
+        document.getElementById("roleText").innerText = "User Access Portal";
+    } else {
+        document.getElementById("adminBtn").classList.add("active");
+        document.getElementById("roleText").innerText = "Admin Control Panel";
+    }
+
+    document.getElementById("loginMessage").innerText = "";
+    document.getElementById("otpSection").style.display = "none";
+}
+
+/* Step 1: Check Username + Password */
+function checkCredentials() {
+    let username = document.getElementById("user").value;
+    let password = document.getElementById("pass").value;
+    let message = document.getElementById("loginMessage");
+
+    if (
+        (currentRole === "user" && username === "user" && password === "1234") ||
+        (currentRole === "admin" && username === "admin" && password === "1234")
+    ) {
+        generatedOTP = Math.floor(100000 + Math.random() * 900000);
+        alert("Demo OTP: " + generatedOTP);  // demo only
+
+        document.getElementById("otpSection").style.display = "block";
+        message.innerText = "OTP sent successfully";
+    } else {
+        message.innerText = "Invalid credentials";
+    }
+}
+
+/* Step 2: Verify OTP */
+function verifyOTP() {
+    let enteredOTP = document.getElementById("otp").value;
+    let message = document.getElementById("loginMessage");
+
+    if (enteredOTP == generatedOTP) {
+
+        if (currentRole === "user") {
+            window.location.href = "dashboard.html";
+        } else {
+            window.location.href = "admin.html";
+        }
+
+    } else {
+        message.innerText = "Invalid OTP";
+    }
+}
+</script>
+
+</body>
+</html>

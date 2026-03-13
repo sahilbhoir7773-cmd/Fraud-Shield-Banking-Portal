@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>🛡 Fraud Shield</h2>
+        <ul>
+
+            <li class="active">
+                <i class="uil uil-shield-check"></i> Admin
+            </li>
+            
+
+            <li onclick="logout()">
+                <i class="uil uil-signout"></i> Logout
+            </li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+
+        <div class="top-bar">
+            <h1>AI Fraud Monitoring Panel 🛡️</h1>
+        </div>
+
+        <div class="container">
+
+            <!-- Flagged Table -->
+            <div class="card">
+                <h3>Flagged Transactions</h3>
+
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Transaction ID</th>
+                            <th>User</th>
+                            <th>Amount</th>
+                            <th>Risk Level</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactionTable"></tbody>
+                </table>
+            </div>
+
+            <!-- Pie Chart -->
+            <div class="card">
+                <h3>Fraud Analytics Overview</h3>
+                <canvas id="fraudChart"></canvas>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+<script>
+function loadAdmin() {
+
+    let stored = JSON.parse(localStorage.getItem("transactions")) || [];
+    let table = document.getElementById("transactionTable");
+    table.innerHTML = "";
+
+    /* Load Table Data */
+    stored.forEach(tx => {
+        if (tx.status !== "Approved") {
+
+            let riskColor =
+                tx.risk === "High" ? "#e74a3b" :
+                tx.risk === "Medium" ? "#f6c23e" :
+                "#1cc88a";
+
+            table.innerHTML += `
+            <tr>
+                <td>${tx.id}</td>
+                <td>${tx.account}</td>
+                <td>₹${tx.amount}</td>
+                <td style="color:${riskColor}; font-weight:600;">
+                    ${tx.risk}
+                </td>
+                <td>${tx.status}</td>
+            </tr>`;
+        }
+    });
+
+    /* Chart Data */
+    let fraudCount = stored.filter(tx => tx.status === "Blocked").length;
+    let flaggedCount = stored.filter(tx => tx.status === "Flagged").length;
+    let approvedCount = stored.filter(tx => tx.status === "Approved").length;
+
+    new Chart(document.getElementById("fraudChart"), {
+        type: 'pie',
+        data: {
+            labels: ["Approved", "Flagged", "Blocked"],
+            datasets: [{
+                data: [approvedCount, flaggedCount, fraudCount],
+                backgroundColor: ["#1cc88a", "#f6c23e", "#e74a3b"]
+            }]
+        },
+        options: {
+            responsive: true
+        }
+    });
+}
+
+loadAdmin();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fraud Shield</title>
+</head>
+<body>
+
+<script>
+let role = localStorage.getItem("role");
+
+if (role === "user") {
+    window.location.href = "user-dashboard.html";
+} 
+else if (role === "admin") {
+    window.location.href = "admin-dashboard.html";
+} 
+else {
+    window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>
